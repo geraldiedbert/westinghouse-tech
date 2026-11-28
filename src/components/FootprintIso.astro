@@ -1,0 +1,72 @@
+---
+// Site-plan comparison: battery containers plus the power conversion equipment, drawn isometrically.
+import { makeIso } from '../lib/iso';
+interface Props { variant: 'core' | 'skid'; }
+const { variant } = Astro.props;
+
+const W = 560, H = 330;
+const { p, poly, line, box } = makeIso(variant === 'core' ? 12.5 : 10.4, variant === 'core' ? 250 : 248, 64);
+
+// containers: 2 rows of 3 (ft-based units / 3)
+const cw = 13.3, cd = 3.2, ch = 3.2;
+const containers: [number, number][] = [];
+for (let r = 0; r < 2; r++) for (let c = 0; c < 3; c++) containers.push([c * (cw + 0.8), r * (cd + 2.4)]);
+
+const isCore = variant === 'core';
+const padW = isCore ? 3 * (cw + 0.8) : 3 * (cw + 0.8) + 0;
+const padD = isCore ? 2 * (cd + 2.4) + 6.4 : 2 * (cd + 2.4) + 14;
+// equipment zone in front of the rows
+const zone = isCore
+  ? { x: 0, y: 2 * (cd + 2.4), w: 9, d: 6 }
+  : { x: 0, y: 2 * (cd + 2.4), w: 22, d: 14 };
+const equip = isCore
+  ? [{ x: 1.2, y: zone.y + 1.4, w: 6.4, d: 3, h: 3.4, kind: 'core' }]
+  : [
+      { x: 2, y: zone.y + 3, w: 8.5, d: 4.5, h: 3.2, kind: 'mvt' },
+      { x: 12.5, y: zone.y + 2.5, w: 7, d: 5.5, h: 3.6, kind: 'pcs' },
+    ];
+
+const pad = poly([p(-1, -1), p(padW + 1, -1), p(padW + 1, padD + 1), p(-1, padD + 1)]);
+const zonePoly = poly([p(zone.x, zone.y), p(zone.x + zone.w, zone.y), p(zone.x + zone.w, zone.y + zone.d), p(zone.x, zone.y + zone.d)]);
+
+// dimension lines
+const dimX = { a: p(-1, padD + 3.5), b: p(padW + 1, padD + 3.5), label: isCore ? '56′' : '81′' };
+const dimY = { a: p(padW + 3.5, -1), b: p(padW + 3.5, padD + 1), label: '37′' };
+const mid = (a: number[], b: number[]) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+const all = [
+  ...containers.map(([x, y]) => ({ x, y, w: cw, d: cd, h: ch, kind: 'bess' })),
+  ...equip,
+].sort((a, b) => a.x + a.y - (b.x + b.y));
+---
+<svg class="draw fp" viewBox={`0 0 ${W} ${H}`} fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" role="img"
+  aria-label={isCore ? 'Isometric site plan: battery containers with a compact Westhouse Core unit' : 'Isometric site plan: battery containers with a larger traditional PCS skid and transformer'}>
+  <polygon points={pad} />
+  <polygon points={zonePoly} fill={isCore ? 'var(--zone-good)' : 'var(--zone-bad)'} stroke-dasharray="3 3" />
+  {all.map((b) => {
+    const f = box(b.x, b.y, b.w, b.d, b.h);
+    const fill = b.kind === 'bess' ? 'var(--putty)' : 'var(--paper)';
+    return (
+      <g>
+        <polygon points={f.top} fill="var(--paper)" />
+        <polygon points={f.front} fill={fill} />
+        <polygon points={f.side} fill={fill} />
+        {b.kind === 'bess' && Array.from({ length: 10 }, (_, i) => <line {...line(p(b.x + 0.9 + i * 1.2, b.y + b.d, 0.3), p(b.x + 0.9 + i * 1.2, b.y + b.d, b.h - 0.3))} stroke-width="0.6" />)}
+        {b.kind === 'core' && [1.2, 2.4, 3.6, 4.8].map((dx) => <line {...line(p(b.x + dx, b.y + b.d, 0.2), p(b.x + dx, b.y + b.d, b.h - 0.6))} stroke-width="0.7" />)}
+        {b.kind === 'mvt' && <circle cx={p(b.x + b.w * 0.35, b.y + b.d, b.h * 0.5)[0]} cy={p(b.x + b.w * 0.35, b.y + b.d, b.h * 0.5)[1]} r="9" />}
+        {b.kind === 'mvt' && <circle cx={p(b.x + b.w * 0.62, b.y + b.d, b.h * 0.5)[0]} cy={p(b.x + b.w * 0.62, b.y + b.d, b.h * 0.5)[1]} r="9" />}
+      </g>
+    );
+  })}
+  <g class="fp__dim" stroke="var(--brass-deep)">
+    <line x1={dimX.a[0]} y1={dimX.a[1]} x2={dimX.b[0]} y2={dimX.b[1]} />
+    <line x1={dimY.a[0]} y1={dimY.a[1]} x2={dimY.b[0]} y2={dimY.b[1]} />
+    {[dimX.a, dimX.b, dimY.a, dimY.b].map((q) => <circle cx={q[0]} cy={q[1]} r="2" fill="var(--brass-deep)" />)}
+  </g>
+  <text x={mid(dimX.a, dimX.b)[0] - 16} y={mid(dimX.a, dimX.b)[1] + 20} class="fp__label">{dimX.label}</text>
+  <text x={mid(dimY.a, dimY.b)[0] + 8} y={mid(dimY.a, dimY.b)[1] + 18} class="fp__label">{dimY.label}</text>
+</svg>
+
+<style>
+  .fp { width: 100%; height: auto; color: var(--ink); }
+  .fp__label { font-family: var(--font-mono); font-size: 13px; fill: var(--ink); stroke: none; }
+</style>

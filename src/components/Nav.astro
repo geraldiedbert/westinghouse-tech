@@ -1,0 +1,117 @@
+---
+import Wordmark from './Wordmark.astro';
+import Arrow from './Arrow.astro';
+import { nav } from '../data/site';
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+<header class="nav" data-nav>
+  <div class="nav__bar">
+    <a href="/" class="nav__home" aria-label="Westhouse Energy home"><Wordmark /></a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <div class="nav__group">
+        <button class="nav__trigger" aria-expanded="false" aria-controls="menu-solutions">
+          Solutions <span class="nav__chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><rect x="0.5" y="0.5" width="15" height="15"/><path d="M4.5 6.5 8 10l3.5-3.5"/></svg></span>
+        </button>
+        <ul class="nav__menu" id="menu-solutions">
+          {nav.solutions.map((l) => <li><a href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.label}<Arrow size={16} /></a></li>)}
+        </ul>
+      </div>
+      <div class="nav__group">
+        <button class="nav__trigger" aria-expanded="false" aria-controls="menu-company">
+          Company <span class="nav__chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><rect x="0.5" y="0.5" width="15" height="15"/><path d="M4.5 6.5 8 10l3.5-3.5"/></svg></span>
+        </button>
+        <ul class="nav__menu" id="menu-company">
+          {nav.company.map((l) => <li><a href={l.href}>{l.label}<Arrow size={16} /></a></li>)}
+        </ul>
+      </div>
+      <a class="nav__trigger" href={nav.insights.href}>{nav.insights.label}</a>
+    </nav>
+
+    <a href={nav.contact.href} class="btn nav__cta">{nav.contact.label}</a>
+    <button class="nav__burger" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
+  </div>
+
+  <div class="nav__mobile" id="mobile-menu" hidden>
+    <p class="t-mono nav__mobile-head">Solutions</p>
+    {nav.solutions.map((l) => <a class="t-h4" href={l.href}>{l.label}</a>)}
+    <p class="t-mono nav__mobile-head">Company</p>
+    {nav.company.map((l) => <a class="t-h4" href={l.href}>{l.label}</a>)}
+    <a class="t-h4" href={nav.insights.href}>{nav.insights.label}</a>
+    <a href={nav.contact.href} class="btn btn--cream nav__mobile-cta">{nav.contact.label}</a>
+  </div>
+</header>
+
+<style>
+  .nav { position: fixed; inset: 0 0 auto 0; z-index: 50; color: var(--paper); transition: background-color 0.4s var(--ease-out), color 0.4s var(--ease-out); }
+  .nav[data-tone='paper'] { background: var(--paper); color: var(--ink); box-shadow: 0 1px 0 var(--veil-light); }
+  .nav__bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 66px; padding-inline: var(--gutter); }
+  .nav__home { justify-self: start; padding: 8px 0; }
+  .nav__links { display: flex; align-items: stretch; height: 100%; }
+  .nav__group { position: relative; display: flex; }
+  .nav__trigger { display: inline-flex; align-items: center; gap: 10px; padding: 0 17px; height: 100%; background: none; border: 0; font-size: 1.125rem; font-weight: 700; cursor: pointer; }
+  .nav__chev svg { width: 16px; height: 16px; opacity: 0.85; transition: transform 0.3s var(--ease-out); }
+  .nav__trigger[aria-expanded='true'] .nav__chev svg { transform: rotate(180deg); }
+  .nav__trigger:hover { opacity: 0.7; }
+  .nav__menu {
+    position: absolute; top: 100%; left: 0; min-width: 220px; margin: 0; padding: 8px 0; list-style: none;
+    background: var(--ink); color: var(--paper);
+    opacity: 0; visibility: hidden; transform: translateY(-4px);
+    transition: opacity 0.25s var(--ease-out), transform 0.25s var(--ease-out), visibility 0s linear 0.25s;
+  }
+  .nav__group:hover .nav__menu, .nav__group:focus-within .nav__menu, .nav__trigger[aria-expanded='true'] + .nav__menu {
+    opacity: 1; visibility: visible; transform: none; transition-delay: 0s;
+  }
+  .nav__menu a { display: flex; justify-content: space-between; padding: 12px 20px; font-size: 1.125rem; font-weight: 500; }
+  .nav__menu a:hover, .nav__menu a[aria-current='page'] { background: var(--ink-soft); color: var(--brass); }
+  .nav__cta { justify-self: end; }
+  .nav__burger { display: none; justify-self: end; background: none; border: 1px solid currentColor; padding: 8px 16px; font-size: 1rem; font-weight: 700; cursor: pointer; }
+  .nav__mobile { background: var(--ink); color: var(--paper); padding: 24px var(--gutter) 32px; display: flex; flex-direction: column; gap: 10px; max-height: calc(100svh - 66px); overflow: auto; }
+  .nav__mobile[hidden] { display: none; }
+  .nav__mobile-head { font-size: 0.8rem; opacity: 0.7; margin-top: 14px; }
+  .nav__mobile-cta { align-self: flex-start; margin-top: 20px; }
+
+  @media (max-width: 991px) {
+    .nav__bar { grid-template-columns: 1fr auto; }
+    .nav__links, .nav__cta { display: none; }
+    .nav__burger { display: inline-flex; }
+    .nav:has(.nav__burger[aria-expanded='true']) { background: var(--ink); color: var(--paper); }
+  }
+</style>
+
+<script>
+  const navEl = document.querySelector<HTMLElement>('[data-nav]')!;
+  // Tone: cream text over photos, ink-on-paper elsewhere.
+  const darks = [...document.querySelectorAll('[data-nav-dark]')];
+  const setTone = () => {
+    const y = 33;
+    const overDark = darks.some((el) => { const r = el.getBoundingClientRect(); return r.top <= y && r.bottom > y; });
+    navEl.dataset.tone = overDark ? 'photo' : 'paper';
+  };
+  setTone();
+  addEventListener('scroll', setTone, { passive: true });
+  addEventListener('resize', setTone);
+
+  document.querySelectorAll<HTMLButtonElement>('.nav__trigger[aria-controls]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') === 'true';
+      document.querySelectorAll('.nav__trigger[aria-controls]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+      btn.setAttribute('aria-expanded', String(!open));
+    });
+  });
+  document.addEventListener('click', (e) => {
+    if (!(e.target as Element).closest('.nav__group')) document.querySelectorAll('.nav__trigger[aria-controls]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') document.querySelectorAll('.nav__trigger[aria-controls]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+  });
+
+  const burger = document.querySelector<HTMLButtonElement>('.nav__burger')!;
+  const panel = document.getElementById('mobile-menu')!;
+  burger.addEventListener('click', () => {
+    const open = burger.getAttribute('aria-expanded') === 'true';
+    burger.setAttribute('aria-expanded', String(!open));
+    burger.textContent = open ? 'Menu' : 'Close';
+    panel.hidden = open;
+  });
+</script>

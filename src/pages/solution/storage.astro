@@ -1,0 +1,179 @@
+---
+import Base from '../../layouts/Base.astro';
+import CoreIso from '../../components/CoreIso.astro';
+import ProductMark from '../../components/ProductMark.astro';
+import FootprintIso from '../../components/FootprintIso.astro';
+import BenefitIcon from '../../components/BenefitIcon.astro';
+import { storage } from '../../data/site';
+---
+<Base title="For Grid-Scale Storage | Westhouse Energy" description={storage.sub}>
+  <section class="plate shero" data-nav-dark>
+    <img src="/images/storage-hero.jpg" alt="Wide view of an electrical substation with gantries and lines under a bright sky" fetchpriority="high" />
+    <div class="shero__shade" aria-hidden="true"></div>
+    <div class="wrap shero__inner">
+      <h1 class="t-h1 lift">{storage.title}</h1>
+      <p class="t-body shero__sub">{storage.sub}</p>
+      <a class="btn btn--cream" href="/contact">Contact our Team</a>
+    </div>
+  </section>
+
+  <section class="wrap challenge">
+    <hr class="rule" />
+    <div class="split challenge__row">
+      <h2 class="t-h5 t-brass">The Challenge</h2>
+      <p class="t-h4 challenge__text">{storage.challenge}</p>
+    </div>
+    <hr class="rule" />
+  </section>
+
+  <section class="wrap sproduct" aria-label="Westhouse Core">
+    <div class="sproduct__hero">
+      <ProductMark />
+      <CoreIso class="sproduct__iso" />
+    </div>
+    <div class="split sproduct__detail">
+      <div class="sproduct__about">
+        {storage.about.map((p) => <p class="t-body">{p}</p>)}
+      </div>
+      <dl class="specs">
+        {storage.specs.map(([k, v]) => (
+          <div class="specs__row"><dt class="t-h5">{k}:</dt><dd class="t-h5">{v}</dd></div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="wrap benefits" aria-labelledby="benefits-h">
+    <h2 class="t-h5" id="benefits-h">Key Benefits</h2>
+    <div class="benefits__list">
+      {storage.benefits.map((b, i) => (
+        <details class="benefit">
+          <summary>
+            <span class="t-caption benefit__num">{String(i + 1).padStart(3, '0')}</span>
+            <BenefitIcon name={b.icon} />
+            <span class="t-h5 benefit__title">{b.title}</span>
+            <span class="benefit__toggle" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><rect x="0.5" y="0.5" width="15" height="15"/><path d="M4.5 6.5 8 10l3.5-3.5"/></svg></span>
+          </summary>
+          <p class="t-body benefit__body">{b.body}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap integrate" aria-labelledby="integrate-h">
+    <h2 class="t-h2 integrate__title" id="integrate-h">{storage.integrateTitle}</h2>
+    <div class="integrate__compare">
+      {storage.compare.map((c) => (
+        <article class="panel compare">
+          <h3 class="t-h5">{c.title}</h3>
+          <p class="t-body compare__body">{c.body}</p>
+          <FootprintIso variant={c.variant as 'core' | 'skid'} />
+        </article>
+      ))}
+    </div>
+    <div class="integrate__stats">
+      {storage.stats.map(([n, l]) => (
+        <div class="panel stat"><p class="t-h3">{n}</p><p class="t-h5">{l}</p></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap split partner">
+    <div class="partner__copy">
+      <h2 class="t-h4">{storage.partnerTitle}</h2>
+      <p class="t-body partner__body">{storage.partnerBody}</p>
+      <a class="btn btn--outline" href="/news">Read Press Release</a>
+    </div>
+    <div class="plate partner__img">
+      <img src="/images/partner.jpg" alt="Substation transformer with insulators and steel framework" loading="lazy" />
+    </div>
+  </section>
+
+  <section class="wrap split cta" aria-labelledby="cta-h">
+    <svg class="cta__bars" viewBox="0 0 632 110" preserveAspectRatio="none" aria-hidden="true">
+      {Array.from({ length: 28 }, (_, i) => <rect x={i * 22.6} y="0" width="11" height="110" fill="var(--ink)" />)}
+    </svg>
+    <div class="cta__copy">
+      <h2 class="t-h2" id="cta-h">{storage.ctaTitle}</h2>
+      <a class="btn" href="/contact">Contact our Team</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
+
+  .shero { height: clamp(620px, 100svh, 900px); }
+  .shero > img { object-position: 50% 60%; }
+  .shero__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(25,25,25,0.55) 0%, rgba(25,25,25,0.25) 38%, rgba(25,25,25,0) 60%); }
+  .shero__inner { position: relative; padding-top: 120px; display: flex; flex-direction: column; align-items: flex-start; }
+  .shero__inner h1 { color: var(--paper); }
+  .shero__sub { max-width: 24.6em; margin-top: 36px; margin-bottom: 64px; color: var(--paper); }
+
+  .challenge { padding-top: 80px; }
+  .challenge__row { padding: 80px 0; }
+  .challenge__text { max-width: 18.5em; text-wrap: pretty; }
+
+  .sproduct { padding-top: 100px; }
+  .sproduct__hero { display: grid; grid-template-columns: 4fr 8fr; align-items: center; gap: var(--gap); }
+  .sproduct__iso { margin-right: calc(var(--gutter) * -0.5); }
+  .sproduct__detail { margin-top: 100px; align-items: start; }
+  .sproduct__about { display: grid; gap: 24px; max-width: 30em; }
+  .specs { margin: 0; border-top: 1px solid var(--rule); }
+  .specs__row { display: flex; justify-content: space-between; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--rule); }
+  .specs dd { margin: 0; text-align: right; }
+
+  .benefits { padding-top: var(--section); }
+  .benefits__list { margin-top: 40px; border-top: 1px solid var(--rule); }
+  .benefit { border-bottom: 1px solid var(--rule); }
+  .benefit summary { display: grid; grid-template-columns: 2fr 5fr 9fr 1fr; align-items: center; gap: var(--gap); padding: 20px 0; cursor: pointer; list-style: none; }
+  .benefit summary::-webkit-details-marker { display: none; }
+  .benefit__toggle { justify-self: end; }
+  .benefit__toggle svg { width: 16px; height: 16px; transition: transform 0.35s var(--ease-out); }
+  .benefit[open] .benefit__toggle svg { transform: rotate(180deg); }
+  .benefit summary:hover .benefit__title { color: var(--brass-deep); }
+  .benefit__title { transition: color 0.3s var(--ease-out); }
+  .benefit__body { margin-left: calc((100% - var(--gap) * 3) * 7 / 17 + var(--gap) * 2); padding: 0 0 28px; max-width: 32em; }
+
+  .integrate { padding-top: var(--section); }
+  .integrate__title { max-width: 18em; }
+  .integrate__compare { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); margin-top: 60px; }
+  .panel { background: var(--putty); padding: 20px; }
+  .compare { display: flex; flex-direction: column; }
+  .compare__body { max-width: 20em; margin-top: 20px; margin-bottom: 24px; }
+  .compare :global(.fp) { margin-top: auto; }
+  .integrate__stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); margin-top: var(--gap); }
+  .stat { display: flex; flex-direction: column; gap: 20px; padding: 40px 20px; }
+
+  .partner { padding-top: 80px; align-items: center; }
+  .partner__copy { display: flex; flex-direction: column; align-items: flex-start; }
+  .partner__copy h2 { max-width: 14em; }
+  .partner__body { max-width: 22em; margin: 40px 0 32px; }
+  .partner__img { aspect-ratio: 670 / 375; }
+
+  .cta { padding-top: var(--section); align-items: start; }
+  .cta__bars { width: 100%; height: 110px; margin-top: 8px; }
+  .cta__copy { display: flex; flex-direction: column; align-items: flex-start; gap: 80px; }
+  .cta__copy h2 { max-width: 10em; }
+
+  @media (max-width: 991px) {
+    .split { grid-template-columns: 1fr; gap: 40px; }
+    .challenge__row { padding: 56px 0; gap: 20px; }
+    .sproduct__hero { grid-template-columns: 1fr; gap: 32px; }
+    .sproduct__iso { margin-right: 0; }
+    .sproduct__detail { margin-top: 56px; }
+    .benefit summary { grid-template-columns: 48px 48px 1fr 20px; }
+    .benefit__body { margin-left: calc(96px + var(--gap) * 2); }
+    .integrate__compare { grid-template-columns: 1fr; }
+    .cta__copy { gap: 40px; }
+  }
+  @media (max-width: 600px) {
+    .shero__sub { margin-top: 24px; margin-bottom: 40px; }
+    .benefit summary { grid-template-columns: 40px 1fr 20px; }
+    .benefit summary :global(.bicon) { display: none; }
+    .benefit__body { margin-left: calc(40px + var(--gap)); }
+    .integrate__stats { grid-template-columns: 1fr; }
+    .stat { padding: 28px 20px; }
+    .cta__bars { height: 72px; }
+  }
+</style>

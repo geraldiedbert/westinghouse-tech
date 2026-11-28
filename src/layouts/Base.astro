@@ -1,0 +1,39 @@
+---
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+interface Props { title: string; description: string; }
+const { title, description } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#191919" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/satoshi-500.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <a class="sr-only" href="#main">Skip to content</a>
+    <Nav />
+    <main id="main"><slot /></main>
+    <Footer />
+    <script>
+      // Line drawings ink themselves in once, as they enter view.
+      const drawings = document.querySelectorAll<SVGSVGElement>('.draw');
+      drawings.forEach((svg) => {
+        svg.querySelectorAll<SVGGeometryElement>('path, line, rect, polyline, polygon, circle').forEach((el) => {
+          try { el.style.setProperty('--len', String(Math.ceil(el.getTotalLength()) + 2)); } catch {}
+        });
+      });
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-drawn'); io.unobserve(e.target); } });
+      }, { threshold: 0.25 });
+      drawings.forEach((d) => io.observe(d));
+    </script>
+  </body>
+</html>

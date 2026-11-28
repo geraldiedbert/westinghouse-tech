@@ -1,0 +1,46 @@
+---
+// Isometric line drawing of Westhouse Core for the product section.
+import { makeIso } from '../lib/iso';
+interface Props { class?: string; }
+const { class: cls = '' } = Astro.props;
+
+const W = 900, H = 470;
+const { p, poly, line, box } = makeIso(46, 160, 120);
+const L = 13, D = 2.6, Hh = 4.2, skidH = 0.5;
+const body = box(0, 0, L, D, Hh, skidH);
+const skid = box(-0.1, -0.05, L + 0.2, D + 0.1, skidH);
+
+// details on the long front face (y = D)
+const y = D;
+const fz = (x: number, z: number) => p(x, y, z);
+const louverTop = skidH + Hh - 0.12, louverBot = skidH + Hh - 0.95;
+const slats = Array.from({ length: 48 }, (_, i) => 1.2 + i * (7.6 / 48));
+const doorXs = [1.1, 2.62, 4.14, 5.66, 7.18, 8.8, 10.3, 11.7];
+const handles = [2.4, 3.92, 5.44, 6.96, 8.55, 10.05, 11.5];
+const vents = Array.from({ length: 6 }, (_, i) => 1 + i * 2.1);
+---
+<svg class:list={['draw iso', cls]} viewBox={`0 0 ${W} ${H}`} fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" role="img" aria-label="Isometric line drawing of the Westhouse Core enclosure">
+  <polygon points={skid.top} fill="var(--paper)" />
+  <polygon points={skid.front} fill="var(--putty)" />
+  <polygon points={skid.side} fill="var(--putty)" />
+  {vents.map((vx) => <polygon points={poly([fz(vx, 0.12), fz(vx + 1, 0.12), fz(vx + 1, 0.38), fz(vx, 0.38)])} />)}
+
+  <polygon points={body.top} fill="var(--paper)" />
+  <polygon points={body.front} fill="var(--paper)" />
+  <polygon points={body.side} fill="var(--putty)" />
+
+  <!-- louver band -->
+  <polygon points={poly([fz(1.1, louverBot), fz(8.8, louverBot), fz(8.8, louverTop), fz(1.1, louverTop)])} />
+  {slats.map((sx) => <line {...line(fz(sx, louverBot + 0.06), fz(sx, louverTop - 0.06))} stroke-width="0.7" />)}
+  <!-- doors and handles -->
+  {doorXs.map((dx) => <line {...line(fz(dx, skidH + 0.15), fz(dx, dx <= 8.8 ? louverBot : skidH + Hh))} />)}
+  {handles.map((hx) => <line {...line(fz(hx, skidH + 1.6), fz(hx, skidH + 2.4))} stroke-width="2.4" />)}
+  <line {...line(fz(0, skidH + 0.15), fz(L, skidH + 0.15))} />
+  <!-- roof edge and side panel seam -->
+  <line {...line(p(L, D * 0.5, skidH), p(L, D * 0.5, skidH + Hh))} stroke-width="0.8" />
+  <polygon points={poly([p(L, 0.5, skidH + 2.6), p(L, 1.0, skidH + 2.6), p(L, 1.0, skidH + 3.3), p(L, 0.5, skidH + 3.3)])} />
+</svg>
+
+<style>
+  .iso { width: 100%; height: auto; color: var(--ink); }
+</style>

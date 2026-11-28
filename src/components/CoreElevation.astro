@@ -1,0 +1,59 @@
+---
+// Front elevation of Westhouse Core: an authored line drawing, not a photo.
+interface Props { class?: string; }
+const { class: cls = '' } = Astro.props;
+
+const W = 780, H = 380;
+const x0 = 6, x1 = W - 6;           // enclosure
+const top = 8, base = 318;          // body top / bottom
+const skid = 346;                   // skid bottom
+const louverEnd = 520;              // conversion bays under the louver band
+const doors = 5;
+const doorW = (louverEnd - 30 - x0) / doors;
+const slats = Array.from({ length: 58 }, (_, i) => 30 + i * ((louverEnd - 34) / 58));
+const vents = (cx: number) => Array.from({ length: 7 }, (_, i) => cx + i * 5);
+---
+<svg class:list={['draw elevation', cls]} viewBox={`0 0 ${W} ${H}`} fill="none" stroke="currentColor" stroke-width="1.1" role="img" aria-label="Line drawing of the Westhouse Core enclosure, front elevation">
+  <!-- enclosure -->
+  <rect x={x0} y={top} width={x1 - x0} height={base - top} />
+  <!-- louver band over the conversion bays -->
+  <line x1={x0 + 24} y1={top + 50} x2={louverEnd} y2={top + 50} />
+  {slats.map((sx) => <line x1={sx} y1={top + 6} x2={sx} y2={top + 46} stroke-width="0.8" />)}
+  <line x1={x0 + 24} y1={top} x2={x0 + 24} y2={base} />
+  <!-- doors -->
+  {Array.from({ length: doors }, (_, i) => {
+    const dx = x0 + 24 + i * doorW;
+    return (
+      <>
+        <line x1={dx} y1={top + 50} x2={dx} y2={base - 10} />
+        <rect x={dx + doorW - 12} y={top + 140} width="4" height="40" />
+      </>
+    );
+  })}
+  <line x1={louverEnd} y1={top} x2={louverEnd} y2={base} />
+  <!-- MV terminal bays -->
+  <line x1={louverEnd + 70} y1={top} x2={louverEnd + 70} y2={base} />
+  <rect x={louverEnd + 64} y={top + 12} width="12" height={base - top - 34} />
+  <rect x={louverEnd + 80} y={top + 14} width={x1 - louverEnd - 92} height="64" />
+  <line x1={louverEnd + 80} y1={top + 46} x2={x1 - 12} y2={top + 46} stroke-width="0.8" />
+  <rect x={louverEnd + 50} y={top + 140} width="4" height="40" />
+  <rect x={x1 - 22} y={top + 140} width="4" height="40" />
+  <circle cx={louverEnd + 36} cy={top + 26} r="6" />
+  <!-- plinth -->
+  <line x1={x0} y1={base - 10} x2={x1} y2={base - 10} />
+  <!-- skid with vents and lift points -->
+  <rect x={x0 - 2} y={base} width={x1 - x0 + 4} height={skid - base} />
+  {[x0 + 18, 200, 330, 460, x1 - 56].map((vx) => (
+    <>
+      <rect x={vx} y={base + 7} width="40" height="16" />
+      {vents(vx + 5).map((lx) => <line x1={lx} y1={base + 9} x2={lx} y2={base + 21} stroke-width="0.8" />)}
+    </>
+  ))}
+  {[x0 + 4, x1 - 14].map((lx) => <rect x={lx} y={base + 9} width="10" height="12" />)}
+  <!-- ground -->
+  <line x1="0" y1={skid + 0.5} x2={W} y2={skid + 0.5} stroke-width="0.8" />
+</svg>
+
+<style>
+  .elevation { width: 100%; height: auto; color: var(--ink); }
+</style>

@@ -1,0 +1,19 @@
+---
+interface Props { class?: string; }
+const { class: cls = '' } = Astro.props;
+---
+<span class:list={['wordmark', cls]} aria-label="Westhouse Energy">
+  <span class="wordmark__mark" aria-hidden="true">
+    <svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2">
+      <rect x="1.1" y="1.1" width="25.8" height="25.8" />
+      <path d="M6 8 L9.5 20 L14 11 L18.5 20 L22 8" stroke-linejoin="miter" />
+    </svg>
+  </span>
+  <span class="wordmark__text" aria-hidden="true">WESTHOUSE</span>
+</span>
+
+<style>
+  .wordmark { display: inline-flex; align-items: center; gap: 10px; line-height: 1; }
+  .wordmark__mark svg { width: 28px; height: 28px; }
+  .wordmark__text { font-weight: 700; font-size: 1.3rem; letter-spacing: 0.02em; }
+</style>

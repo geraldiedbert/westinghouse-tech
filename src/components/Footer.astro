@@ -1,0 +1,45 @@
+---
+import Wordmark from './Wordmark.astro';
+import { footer, brand } from '../data/site';
+---
+<footer class="foot">
+  <div class="foot__inner">
+    <div class="foot__brand">
+      <a href="/" aria-label="Westhouse Energy home"><Wordmark /></a>
+      <div class="foot__legal">
+        <p class="t-mono foot__copy">© {brand.year} Westhouse Energy</p>
+        <p class="foot__small"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><span>Concept site · photography via Unsplash</span></p>
+      </div>
+    </div>
+    <div class="foot__cols">
+      {footer.map((col) => (
+        <div>
+          <p class="t-mono foot__head">{col.heading}</p>
+          <ul>{col.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</footer>
+
+<style>
+  .foot { border-top: 1px solid var(--rule); margin-top: var(--section); }
+  .foot__inner { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); padding: 80px var(--gutter) 60px; max-width: calc(var(--max) + var(--gutter) * 2); margin-inline: auto; }
+  .foot__brand { display: flex; flex-direction: column; justify-content: space-between; gap: 48px; }
+  .foot__copy { font-size: var(--fs-small); }
+  .foot__small { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 18px; font-size: 0.75rem; }
+  .foot__small a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .foot__cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap); }
+  .foot__head { font-size: 1rem; margin-bottom: 28px; }
+  .foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .foot li a { font-size: var(--fs-small); }
+  .foot li a:hover { color: var(--brass-deep); }
+  @media (max-width: 991px) {
+    .foot__inner { grid-template-columns: 1fr; gap: 56px; }
+    .foot__brand { order: 2; }
+  }
+  @media (max-width: 600px) {
+    .foot__inner { padding-top: 56px; }
+    .foot__cols { grid-template-columns: repeat(2, 1fr); row-gap: 40px; }
+  }
+</style>
