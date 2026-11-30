@@ -1,0 +1,462 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T09:23:58+00:00",
+  "title": "Design System: Westhouse Energy",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Drafting Paper",
+        "canonical": "#f4f3ea",
+        "oklch": "oklch(96.2% 0.012 101.5)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#242421",
+          "#40403b",
+          "#5f5e57",
+          "#818079",
+          "#a5a59f",
+          "#cbcbc6",
+          "#efeeec"
+        ]
+      },
+      "putty": {
+        "role": "neutral",
+        "displayName": "Putty",
+        "canonical": "#eceadd",
+        "oklch": "oklch(93.5% 0.017 99.6)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#252420",
+          "#414039",
+          "#5f5e54",
+          "#828176",
+          "#a6a59c",
+          "#cccbc5",
+          "#efeeeb"
+        ]
+      },
+      "ink": {
+        "role": "primary",
+        "displayName": "Drafting Ink",
+        "canonical": "#191919",
+        "oklch": "oklch(21.3% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#808080",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#282827",
+        "oklch": "oklch(27.6% 0.002 106.5)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#40403f",
+          "#5e5e5d",
+          "#80807f",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "brass": {
+        "role": "secondary",
+        "displayName": "Brass Leaf",
+        "canonical": "#ae8f58",
+        "oklch": "oklch(66.6% 0.082 80.9)",
+        "tonalRamp": [
+          "#100a02",
+          "#2e220c",
+          "#4f3d1b",
+          "#72592b",
+          "#977c4b",
+          "#b7a17c",
+          "#d8c8af",
+          "#f6edde"
+        ]
+      },
+      "brass-mark": {
+        "role": "secondary",
+        "displayName": "Brass Mark",
+        "canonical": "#9a7d49",
+        "oklch": "oklch(60.6% 0.078 81.0)",
+        "tonalRamp": [
+          "#100a03",
+          "#2d220e",
+          "#4e3d1d",
+          "#71592e",
+          "#967c4e",
+          "#b6a27e",
+          "#d7c9b0",
+          "#f6eddf"
+        ]
+      },
+      "brass-deep": {
+        "role": "secondary",
+        "displayName": "Brass Deep",
+        "canonical": "#7a6136",
+        "oklch": "oklch(50.8% 0.068 79.8)",
+        "tonalRamp": [
+          "#0f0a04",
+          "#2c2211",
+          "#4d3d23",
+          "#6f5a35",
+          "#947c55",
+          "#b4a284",
+          "#d6c9b4",
+          "#f5ede1"
+        ]
+      },
+      "zone-good": {
+        "role": "tertiary",
+        "displayName": "Clear Zone",
+        "canonical": "#cfe3c2",
+        "oklch": "oklch(89.2% 0.049 133.0)",
+        "tonalRamp": [
+          "#090c07",
+          "#20271b",
+          "#394432",
+          "#54634a",
+          "#76866b",
+          "#9caa94",
+          "#c5cebf",
+          "#ebf1e7"
+        ]
+      },
+      "zone-bad": {
+        "role": "tertiary",
+        "displayName": "Caution Zone",
+        "canonical": "#f6e2a8",
+        "oklch": "oklch(91.5% 0.077 91.3)",
+        "tonalRamp": [
+          "#0e0b03",
+          "#2b230e",
+          "#4a3f1d",
+          "#6c5c2e",
+          "#907f4e",
+          "#b1a47f",
+          "#d3cab0",
+          "#f4eedf"
+        ]
+      },
+      "veil-strong": {
+        "role": "neutral",
+        "displayName": "Strong Veil",
+        "canonical": "rgba(25, 25, 25, 0.4)",
+        "purpose": "Flat darkening over photo plates."
+      },
+      "veil-light": {
+        "role": "neutral",
+        "displayName": "Light Veil",
+        "canonical": "rgba(25, 25, 25, 0.1)",
+        "purpose": "Hairline under the paper-tone nav."
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Home hero headline only."
+      },
+      "headline-1": {
+        "displayName": "Headline 1",
+        "purpose": "Solution and stub page hero titles."
+      },
+      "headline-2": {
+        "displayName": "Headline 2",
+        "purpose": "Argument-carrying section titles and the closing CTA."
+      },
+      "headline-3": {
+        "displayName": "Headline 3",
+        "purpose": "Company statement on the home plate, section names, stat figures."
+      },
+      "title-1": {
+        "displayName": "Title 1",
+        "purpose": "Large lead statements, partner heading, mobile menu links."
+      },
+      "title-2": {
+        "displayName": "Title 2",
+        "purpose": "Workhorse: features, spec rows, benefit titles, market labels, news titles, brass side labels."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running copy, 20em to 32em measure, tabular numerals."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "News meta and benefit row numbers."
+      },
+      "label-mono": {
+        "displayName": "Label Mono",
+        "purpose": "Uppercase footer heads, copyright, mobile menu heads, drawing dimensions."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Button labels only."
+      },
+      "nav-link": {
+        "displayName": "Nav Link",
+        "purpose": "Primary nav triggers and links."
+      },
+      "product-mark": {
+        "displayName": "Product Mark",
+        "purpose": "Westhouse (900, ink) + Core (500, brass-mark) lockup."
+      },
+      "label-legal": {
+        "displayName": "Label Legal",
+        "purpose": "Footer legal links, 0.75rem."
+      },
+      "label-mono-xs": {
+        "displayName": "Label Mono Xs",
+        "purpose": "Mobile menu mono group heads, 0.8rem."
+      },
+      "label-mono-lg": {
+        "displayName": "Label Mono Lg",
+        "purpose": "Footer mono column headings, 1rem."
+      },
+      "button-compact": {
+        "displayName": "Button Compact",
+        "purpose": "Nav Contact button below 991px, 1rem."
+      },
+      "menu-button": {
+        "displayName": "Menu Button",
+        "purpose": "Mobile Menu/Close text button, 1rem."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "WESTHOUSE wordmark text, 1.3rem."
+      }
+    },
+    "shadows": [
+      {
+        "name": "nav-hairline",
+        "value": "0 1px 0 rgba(25, 25, 25, 0.1)",
+        "purpose": "1px rule under the nav in paper tone; the only box-shadow, a line not elevation."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The single easing curve for every transition and animation."
+      },
+      {
+        "name": "draw-in",
+        "value": "stroke-dashoffset var(--len) to 0, 2.2s ease-out, once at 25% visibility",
+        "purpose": "Line drawings ink themselves in on entering view; disabled under reduced motion."
+      },
+      {
+        "name": "lift",
+        "value": "translateY(24px) blur(6px) opacity 0 to none, 1.4s ease-out",
+        "purpose": "First hero headline only, on load; disabled under reduced motion."
+      },
+      {
+        "name": "button-invert",
+        "value": "background-color, color, border-color 0.35s ease-out",
+        "purpose": "Button hover inversion."
+      },
+      {
+        "name": "nav-tone",
+        "value": "background-color, color 0.4s ease-out",
+        "purpose": "Nav switch between photo and paper tone."
+      },
+      {
+        "name": "plate-hover",
+        "value": "image scale(1.03) 1.2s; veil opacity 0.5s; arrow translate 0.5s",
+        "purpose": "Market tile and news lead hover."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tablet",
+        "value": "991px"
+      },
+      {
+        "name": "phone",
+        "value": "600px"
+      }
+    ],
+    "photoGrade": {
+      "filter": "saturate(0.72) sepia(0.14) contrast(0.94) brightness(1.02)",
+      "purpose": "Shared warm, low-saturation grade on every plate image."
+    },
+    "veils": [
+      {
+        "name": "flat",
+        "value": "rgba(25,25,25,0.4)"
+      },
+      {
+        "name": "hero-bottom",
+        "value": "linear-gradient(180deg, rgba(25,25,25,0.22) 0%, rgba(25,25,25,0) 12%, rgba(25,25,25,0) 30%, rgba(25,25,25,0.12) 50%, rgba(25,25,25,0.15) 70%, rgba(25,25,25,0.6) 100%)"
+      },
+      {
+        "name": "hero-top",
+        "value": "linear-gradient(180deg, rgba(25,25,25,0.55) 0%, rgba(25,25,25,0.25) 38%, rgba(25,25,25,0) 60%)"
+      },
+      {
+        "name": "tile-ends",
+        "value": "linear-gradient(180deg, rgba(25,25,25,0.5) 0%, rgba(25,25,25,0.06) 42%, rgba(25,25,25,0.06) 70%, rgba(25,25,25,0.38) 100%)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ink square button for the main action on paper and in the nav; inverts on hover.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Contact our Team</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 30px;min-height:38px;font-family:'Satoshi',ui-sans-serif,system-ui,sans-serif;font-size:1.125rem;font-weight:900;line-height:1;letter-spacing:-0.005em;border:1px solid #191919;border-radius:0;cursor:pointer;transition:background-color .35s cubic-bezier(0.16, 1, 0.3, 1),color .35s cubic-bezier(0.16, 1, 0.3, 1),border-color .35s cubic-bezier(0.16, 1, 0.3, 1);} .ds-btn:focus-visible{outline:2px solid #7a6136;outline-offset:3px;} .ds-btn-primary{background:#191919;color:#f4f3ea;} .ds-btn-primary:hover{background:#f4f3ea;color:#191919;}"
+    },
+    {
+      "name": "Cream Button",
+      "kind": "button",
+      "refersTo": "button-cream",
+      "description": "Paper button for actions set on photo plates; hover drops to transparent.",
+      "html": "<div class=\"ds-plate-bg\"><button class=\"ds-btn ds-btn-cream\">Contact our Team</button></div>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 30px;min-height:38px;font-family:'Satoshi',ui-sans-serif,system-ui,sans-serif;font-size:1.125rem;font-weight:900;line-height:1;letter-spacing:-0.005em;border:1px solid #191919;border-radius:0;cursor:pointer;transition:background-color .35s cubic-bezier(0.16, 1, 0.3, 1),color .35s cubic-bezier(0.16, 1, 0.3, 1),border-color .35s cubic-bezier(0.16, 1, 0.3, 1);} .ds-btn:focus-visible{outline:2px solid #7a6136;outline-offset:3px;} .ds-plate-bg{background:#191919;padding:32px;display:inline-block;} .ds-btn-cream{background:#f4f3ea;color:#191919;border-color:#f4f3ea;} .ds-btn-cream:hover{background:transparent;color:#f4f3ea;}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary action on paper; fills ink on hover.",
+      "html": "<button class=\"ds-btn ds-btn-outline\">Read Press Release</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 30px;min-height:38px;font-family:'Satoshi',ui-sans-serif,system-ui,sans-serif;font-size:1.125rem;font-weight:900;line-height:1;letter-spacing:-0.005em;border:1px solid #191919;border-radius:0;cursor:pointer;transition:background-color .35s cubic-bezier(0.16, 1, 0.3, 1),color .35s cubic-bezier(0.16, 1, 0.3, 1),border-color .35s cubic-bezier(0.16, 1, 0.3, 1);} .ds-btn:focus-visible{outline:2px solid #7a6136;outline-offset:3px;} .ds-btn-outline{background:transparent;color:#191919;} .ds-btn-outline:hover{background:#191919;color:#f4f3ea;}"
+    },
+    {
+      "name": "Navigation (paper tone)",
+      "kind": "nav",
+      "refersTo": "nav-paper",
+      "description": "Fixed 66px three-column bar; this is the paper tone shown over paper sections (over photos it is transparent with paper text).",
+      "html": "<header class=\"ds-nav\"><span class=\"ds-nav-mark\"><svg viewBox=\"0 0 28 28\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><rect x=\"1.1\" y=\"1.1\" width=\"25.8\" height=\"25.8\"/><path d=\"M6 8 L9.5 20 L14 11 L18.5 20 L22 8\"/></svg>WESTHOUSE</span><nav class=\"ds-nav-links\"><a href=\"#\">Solutions <span><svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\"><rect x=\"0.5\" y=\"0.5\" width=\"15\" height=\"15\"/><path d=\"M4.5 6.5 8 10l3.5-3.5\"/></svg></span></a><a href=\"#\">Company <span><svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\"><rect x=\"0.5\" y=\"0.5\" width=\"15\" height=\"15\"/><path d=\"M4.5 6.5 8 10l3.5-3.5\"/></svg></span></a><a href=\"#\">Insights</a></nav><a class=\"ds-nav-cta\" href=\"#\">Contact</a></header>",
+      "css": ".ds-nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:66px;padding:0 24px;background:#f4f3ea;color:#191919;box-shadow:0 1px 0 rgba(25,25,25,.1);font-family:'Satoshi',ui-sans-serif,system-ui,sans-serif;} .ds-nav-mark{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:1.1rem;letter-spacing:.02em;} .ds-nav-links{display:flex;} .ds-nav-links a{display:inline-flex;align-items:center;gap:10px;padding:0 17px;font-size:1.125rem;font-weight:700;color:inherit;text-decoration:none;transition:opacity .3s cubic-bezier(0.16, 1, 0.3, 1);} .ds-nav-links a:hover{opacity:.7;} .ds-nav-links a:focus-visible{outline:2px solid #7a6136;outline-offset:3px;} .ds-nav-cta{justify-self:end;padding:10px 30px;background:#191919;color:#f4f3ea;border:1px solid #191919;font-weight:900;font-size:1.125rem;line-height:1;text-decoration:none;transition:background-color .35s cubic-bezier(0.16, 1, 0.3, 1),color .35s cubic-bezier(0.16, 1, 0.3, 1);} .ds-nav-cta:hover{background:#f4f3ea;color:#191919;}"
+    },
+    {
+      "name": "Dropdown Menu",
+      "kind": "nav",
+      "refersTo": "nav-menu",
+      "description": "Ink dropdown panel; hover and current rows go soft ink with brass text.",
+      "html": "<ul class=\"ds-menu\"><li><a href=\"#\">For Grid-Scale Storage<svg width=\"16\" height=\"16\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"><path d=\"M5 15 15 5M7 5h8v8\"/></svg></a></li><li><a href=\"#\" aria-current=\"page\">For Utility-Scale Solar<svg width=\"16\" height=\"16\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"><path d=\"M5 15 15 5M7 5h8v8\"/></svg></a></li><li><a href=\"#\">For Data Centers<svg width=\"16\" height=\"16\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"><path d=\"M5 15 15 5M7 5h8v8\"/></svg></a></li></ul>",
+      "css": ".ds-menu{list-style:none;margin:0;padding:8px 0;min-width:260px;background:#191919;color:#f4f3ea;font-family:'Satoshi',ui-sans-serif,system-ui,sans-serif;} .ds-menu a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 20px;font-size:1.125rem;font-weight:500;color:inherit;text-decoration:none;} .ds-menu a:hover,.ds-menu a[aria-current=page]{background:#282827;color:#ae8f58;} .ds-menu a:focus-visible{outline:2px solid #7a6136;outline-offset:-2px;}"
+    },
+    {
+      "name": "Putty Stat Panel",
+      "kind": "card",
+      "refersTo": "stat-panel",
+      "description": "Square putty tile: Headline 3 figure over a Title 2 label. No border, no shadow.",
+      "html": "<div class=\"ds-stat\"><p class=\"ds-stat-n\">+30%</p><p class=\"ds-stat-l\">Footprint density</p></div>",
+      "css": ".ds-stat{background:#eceadd;color:#191919;padding:40px 20px;display:flex;flex-direction:column;gap:20px;max-width:360px;font-family:'Satoshi',ui-sans-serif,system-ui,sans-serif;} .ds-stat p{margin:0;font-weight:500;} .ds-stat-n{font-size:2.5rem;line-height:1.1;letter-spacing:-0.02em;} .ds-stat-l{font-size:1.5rem;line-height:1.2;}"
+    },
+    {
+      "name": "Spec Table",
+      "kind": "custom",
+      "refersTo": "spec-row",
+      "description": "Definition list ruled in 1px ink: term with colon left, value right, Title 2.",
+      "html": "<dl class=\"ds-specs\"><div><dt>Efficiency:</dt><dd>98.6%</dd></div><div><dt>Rated power:</dt><dd>5.5 MVA</dd></div><div><dt>DC input:</dt><dd>700–1,500 V</dd></div></dl>",
+      "css": ".ds-specs{margin:0;border-top:1px solid #191919;color:#191919;font-family:'Satoshi',ui-sans-serif,system-ui,sans-serif;font-variant-numeric:tabular-nums;max-width:560px;} .ds-specs div{display:flex;justify-content:space-between;gap:16px;padding:20px 0;border-bottom:1px solid #191919;} .ds-specs dt,.ds-specs dd{margin:0;font-size:1.5rem;font-weight:500;line-height:1.2;} .ds-specs dd{text-align:right;}"
+    },
+    {
+      "name": "Numbered Benefit Row",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Ruled accordion row: 001 number, boxed line icon, Title 2 title, boxed chevron; title turns Brass Deep on hover.",
+      "html": "<details class=\"ds-benefit\"><summary><span class=\"ds-benefit-num\">001</span><svg class=\"ds-benefit-icon\" viewBox=\"0 0 40 40\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\"><path d=\"M1 7V1h6M33 1h6v6M39 33v6h-6M7 39H1v-6\"/><rect x=\"3.5\" y=\"3.5\" width=\"33\" height=\"33\" stroke-width=\"0.8\"/><path d=\"M13 21l5 5 9-11\"/></svg><span class=\"ds-benefit-title\">Higher round-trip efficiency</span><span class=\"ds-benefit-chev\"><svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\"><rect x=\"0.5\" y=\"0.5\" width=\"15\" height=\"15\"/><path d=\"M4.5 6.5 8 10l3.5-3.5\"/></svg></span></summary><p class=\"ds-benefit-body\">Single-stage conversion removes a transformer loss from every cycle.</p></details>",
+      "css": ".ds-benefit{border-top:1px solid #191919;border-bottom:1px solid #191919;color:#191919;font-family:'Satoshi',ui-sans-serif,system-ui,sans-serif;} .ds-benefit summary{display:grid;grid-template-columns:56px 56px 1fr 20px;align-items:center;gap:20px;padding:20px 0;cursor:pointer;list-style:none;} .ds-benefit summary::-webkit-details-marker{display:none;} .ds-benefit summary:focus-visible{outline:2px solid #7a6136;outline-offset:3px;} .ds-benefit-num{font-size:.9rem;line-height:1.4;} .ds-benefit-icon{width:40px;height:40px;} .ds-benefit-title{font-size:1.5rem;font-weight:500;line-height:1.2;transition:color .3s cubic-bezier(0.16, 1, 0.3, 1);} .ds-benefit summary:hover .ds-benefit-title{color:#7a6136;} .ds-benefit-chev svg{transition:transform .35s cubic-bezier(0.16, 1, 0.3, 1);} .ds-benefit[open] .ds-benefit-chev svg{transform:rotate(180deg);} .ds-benefit-body{margin:0 0 0 152px;padding:0 0 28px;font-size:1.25rem;line-height:1.2;max-width:32em;}"
+    },
+    {
+      "name": "Product Mark",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Product lockup: heavy ink first word, medium brass suffix, tight tracking.",
+      "html": "<p class=\"ds-pmark\"><span class=\"ds-pmark-a\">Westhouse</span><span class=\"ds-pmark-b\">Core</span></p>",
+      "css": ".ds-pmark{margin:0;font-family:'Satoshi',ui-sans-serif,system-ui,sans-serif;font-size:3.5rem;line-height:1;letter-spacing:-0.035em;display:inline-flex;align-items:baseline;} .ds-pmark-a{font-weight:900;color:#191919;} .ds-pmark-b{font-weight:500;color:#9a7d49;margin-left:.04em;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Survey Sheet",
+    "overview": "Westhouse reads like a field survey of the grid bound into an engineer's folio. Every page opens on a full-bleed photograph of real infrastructure (pylons, substations, solar fields) and then turns to a sheet of cream drafting paper where the product appears only as a hairline ink drawing, a ruled spec table and a handful of hard figures. There is nothing in between: no gradient backgrounds, no rounded cards, no illustrated mascots. The photograph supplies scale; the paper supplies proof.\n\nThe system is flat, square and quiet. Depth comes from photographs and their veils, never from shadows. Structure comes from 1px ink rules and the 20px gap, not from boxes. Type is one sans family at a single medium weight with tight negative tracking at display sizes, so hierarchy is carried by size alone; the heavy 900 weight is held back for button labels and the first word of the product mark. A mono face appears only as small uppercase labels in the footer and mobile menu, and inside drawings as dimension text.\n\nMotion is singular and authored: line drawings ink themselves in once as they enter view, and the first headline lifts out of a soft blur on load. Everything else is a colour or opacity transition on the same long ease-out curve. The visual style is a user-pinned rendition of heronpower.com.",
+    "keyCharacteristics": [
+      "Full-bleed graded photo plates alternate with cream paper sections.",
+      "Square corners everywhere (0px); 1px ink rules as the primary structural device.",
+      "Satoshi Medium (500) for all headings, tracked tight (-0.02em to -0.03em) at large sizes.",
+      "Brass appears as a single accent in three strengths: the product suffix, side labels and hover colour, focus ring and selection.",
+      "Hairline isometric and elevation drawings in ink, filled with paper and putty faces, drawn in on scroll.",
+      "A fixed nav that switches tone between cream-on-photo and ink-on-paper."
+    ],
+    "rules": [
+      {
+        "name": "The One Accent Rule",
+        "body": "Brass is the only chromatic colour outside diagrams. It marks the product name, side labels, hover states and focus; it never fills a surface or a button.",
+        "section": "colors"
+      },
+      {
+        "name": "The Deep Brass Rule",
+        "body": "Brass text and focus rings on paper or putty are Brass Deep, at any size. Brass Mark is reserved for the product-mark suffix; Brass Leaf is for ink grounds and selection only.",
+        "section": "colors"
+      },
+      {
+        "name": "The Zone Colours Stay In The Drawing Rule",
+        "body": "Clear Zone and Caution Zone exist only as fills inside footprint drawings; they are never used for status chips, panels or text.",
+        "section": "colors"
+      },
+      {
+        "name": "The Single Weight Rule",
+        "body": "Every heading is weight 500. Hierarchy comes from size and tracking, never from bolding a heading.",
+        "section": "typography"
+      },
+      {
+        "name": "The Heavy Labels Rule",
+        "body": "Weight 900 belongs to button labels and the first word of the product mark. Nav links, the Menu button and the wordmark sit at 700. Nothing else goes heavier than 500.",
+        "section": "typography"
+      },
+      {
+        "name": "The Mono Is An Instrument Rule",
+        "body": "Fragment Mono is always uppercase, small, and in labels or drawing annotations; it never sets a heading or a paragraph.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Sheet Rule",
+        "body": "Nothing lifts off the paper. If a surface needs separation, use a 1px ink rule or the putty tone, not a shadow.",
+        "section": "elevation"
+      },
+      {
+        "name": "The One Grade Rule",
+        "body": "Every photograph carries the same grade (`saturate(0.72) sepia(0.14) contrast(0.94) brightness(1.02)`) so mixed stock reads as one set. Never ship a plate image without it.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Veil Serves The Type Rule",
+        "body": "Gradient veils exist only on photo plates, shaped to darken exactly where cream text sits (top for top-left titles, bottom for bottom-left titles, both ends for market tiles). Gradients never appear on paper.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** open each page on a full-bleed graded photo plate and follow it with paper sections; mark every plate as dark so the nav switches to its photo tone.",
+      "**Do** separate content on paper with 1px ink rules and the 20px gap before reaching for a panel.",
+      "**Do** set every heading at weight 500 with the tracking given in the type tokens, and let size carry hierarchy.",
+      "**Do** use Brass Deep for any brass text or focus ring on paper or putty, and Brass Mark only for the product-mark suffix.",
+      "**Do** show the product as an ink line drawing with paper and putty faces, drawn in on scroll, rather than as a render or photo.",
+      "**Do** keep all corners at 0px and every button inside the ink, cream and outline set.",
+      "**Do** apply the shared photo grade and a veil shaped to the text position on every plate.",
+      "**Do** use the single ease-out curve (`cubic-bezier(0.16, 1, 0.3, 1)`) for every transition."
+    ],
+    "donts": [
+      "**Don't** add drop shadows, rounded corners, or gradient fills to paper surfaces.",
+      "**Don't** fill a button or surface with brass, or set Brass Leaf as text on paper or putty.",
+      "**Don't** introduce a second sans family or a bold heading weight.",
+      "**Don't** use Fragment Mono for headings or paragraphs, or in mixed case.",
+      "**Don't** use the zone tints outside footprint drawings.",
+      "**Don't** centre text on a photo plate; anchor it to a corner.",
+      "**Don't** add motion beyond the draw-in, the single headline lift, and colour or opacity hover transitions."
+    ]
+  }
+}

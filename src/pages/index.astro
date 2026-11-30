@@ -1,4 +1,5 @@
 ---
+import { u } from '../lib/url';
 import Base from '../layouts/Base.astro';
 import CoreElevation from '../components/CoreElevation.astro';
 import ProductMark from '../components/ProductMark.astro';
@@ -8,25 +9,19 @@ const [lead, ...rest] = news;
 ---
 <Base title="Westhouse Energy | Power for the grid to come" description={home.statement}>
   <section class="plate hero" data-nav-dark>
-    <img src="/images/hero-sky.jpg" alt="High-voltage transmission tower and lines against a blue sky" fetchpriority="high" />
+    <img class="grade" src={u("/images/hero.jpg")} alt="Two transmission towers and high-voltage lines against a blue evening sky" fetchpriority="high" />
     <div class="hero__shade" aria-hidden="true"></div>
-    <div class="wrap hero__inner">
+    <div class="wrap hero__first">
       <h1 class="t-display hero__title lift">{home.headline}</h1>
     </div>
-  </section>
-
-  <section class="plate statement" data-nav-dark>
-    <img src="/images/statement.jpg" alt="Transmission towers silhouetted against a low orange sunset" loading="lazy" />
-    <div class="statement__shade" aria-hidden="true"></div>
-    <div class="wrap statement__inner">
-      <p class="t-h3 statement__text">{home.statement}</p>
+    <div class="wrap hero__second">
+      <p class="t-h3 hero__statement">{home.statement}</p>
     </div>
   </section>
 
   <section class="wrap product">
     <div class="product__grid">
       <div class="product__copy">
-        <p class="t-h5">Introducing</p>
         <ProductMark />
         <p class="t-h5 product__intro">{home.productIntro}</p>
       </div>
@@ -47,8 +42,8 @@ const [lead, ...rest] = news;
   <section class="wrap markets" aria-label="Solutions">
     {home.markets.map((m) => (
       <a class="plate market" href={m.href}>
-        <img src={m.img} alt={m.alt} loading="lazy" />
-        <span class="plate__veil" aria-hidden="true"></span>
+        <img class="grade" src={m.img} alt={m.alt} loading="lazy" />
+        <span class="plate__veil market__veil" aria-hidden="true"></span>
         <span class="t-h5 market__label">{m.label}</span>
         <Arrow class="market__arrow" size={22} />
       </a>
@@ -59,7 +54,7 @@ const [lead, ...rest] = news;
     <h2 class="t-h3" id="news-h">News</h2>
     <div class="news__grid">
       <a class="plate news__lead" href={lead.href}>
-        <img src="/images/news-lead.jpg" alt="Solar panels stretching across a field under a cloudy sky" loading="lazy" />
+        <img class="grade" src={u("/images/news-lead.jpg")} alt="Solar panels stretching across a field under a cloudy sky" loading="lazy" />
         <span class="plate__veil" aria-hidden="true"></span>
         <span class="news__body">
           <span class="t-caption news__meta">{lead.date}<span aria-hidden="true">|</span>{lead.type}</span>
@@ -82,21 +77,17 @@ const [lead, ...rest] = news;
 </Base>
 
 <style>
-  .hero { height: max(100svh, 640px); }
-  .hero__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(25,25,25,0.18) 0%, rgba(25,25,25,0) 22%, rgba(25,25,25,0) 55%, rgba(25,25,25,0.38) 100%); }
-  .hero__inner { position: relative; height: 100%; display: flex; align-items: flex-end; padding-bottom: clamp(64px, 9vh, 96px); }
+  .hero { display: flex; flex-direction: column; }
+  .hero > img { object-position: 50% 100%; }
+  .hero__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(25,25,25,0.22) 0%, rgba(25,25,25,0) 12%, rgba(25,25,25,0) 30%, rgba(25,25,25,0.12) 50%, rgba(25,25,25,0.15) 70%, rgba(25,25,25,0.6) 100%); }
+  .hero__first { position: relative; height: max(100svh, 640px); display: flex; align-items: flex-end; padding-bottom: clamp(64px, 9vh, 96px); }
   .hero__title { max-width: 8.4ch; color: var(--paper); }
+  .hero__second { position: relative; height: max(100svh, 620px); display: flex; align-items: flex-end; padding-bottom: clamp(56px, 10vh, 110px); }
+  .hero__statement { max-width: 19.5em; color: var(--paper); text-wrap: pretty; }
 
-  .statement { height: max(100svh, 620px); }
-  .statement > img { object-position: 50% 70%; }
-  .statement__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(25,25,25,0.15) 0%, rgba(25,25,25,0) 35%, rgba(25,25,25,0.55) 100%); }
-  .statement__inner { position: relative; height: 100%; display: flex; align-items: flex-end; padding-bottom: clamp(56px, 10vh, 110px); }
-  .statement__text { max-width: 19.5em; color: var(--paper); text-wrap: pretty; }
-
-  .product { padding-top: 80px; }
+  .product { padding-top: 100px; }
   .product__grid { display: grid; grid-template-columns: 5fr 7fr; gap: var(--gap); align-items: start; }
-  .product__copy { display: flex; flex-direction: column; gap: 56px; padding-top: 4px; }
-  .product__copy :global(.pmark) { margin-top: 24px; }
+  .product__copy { display: flex; flex-direction: column; gap: 72px; padding-top: 40px; }
   .product__intro { max-width: 16em; }
   .product__figure { margin: 0; padding-left: 40px; }
   .product__made { display: flex; align-items: center; justify-content: flex-end; gap: 14px; margin-top: 20px; }
@@ -107,10 +98,11 @@ const [lead, ...rest] = news;
   .market { aspect-ratio: 1; display: block; }
   .market > img { transition: transform 1.2s var(--ease-out); }
   .market__label { position: absolute; top: 20px; left: 20px; z-index: 1; }
-  .market__arrow { position: absolute; left: 20px; bottom: 20px; z-index: 1; transition: transform 0.5s var(--ease-out); }
-  .market:hover .plate__veil, .market:focus-visible .plate__veil { background: var(--veil-light); }
+  .market .market__veil { background: linear-gradient(180deg, rgba(25,25,25,0.5) 0%, rgba(25,25,25,0.06) 42%, rgba(25,25,25,0.06) 70%, rgba(25,25,25,0.38) 100%); transition: opacity 0.5s var(--ease-out); }
+  .market:hover .market__veil, .market:focus-visible .market__veil { opacity: 0.7; }
+  .market :global(.market__arrow) { position: absolute; left: 20px; bottom: 20px; z-index: 1; transition: transform 0.5s var(--ease-out); }
   .market:hover > img { transform: scale(1.03); }
-  .market:hover .market__arrow { transform: translate(4px, -4px); }
+  .market:hover :global(.market__arrow) { transform: translate(4px, -4px); }
 
   .news { padding-top: var(--section); }
   .news__grid { display: grid; grid-template-columns: 670fr 90fr 600fr; margin-top: 40px; }
@@ -118,8 +110,8 @@ const [lead, ...rest] = news;
   .news__lead > .plate__veil { background: rgba(25,25,25,0.45); }
   .news__lead:hover > .plate__veil { background: rgba(25,25,25,0.3); }
   .news__body { position: relative; display: flex; flex-direction: column; gap: 10px; max-width: 400px; }
-  .news__arrow { position: relative; transition: transform 0.5s var(--ease-out); }
-  .news__lead:hover .news__arrow { transform: translateX(6px); }
+  .news__lead :global(.news__arrow) { position: relative; transition: transform 0.5s var(--ease-out); }
+  .news__lead:hover :global(.news__arrow) { transform: translateX(6px); }
   .news__meta { display: inline-flex; gap: 10px; }
   .news__list { grid-column: 3; list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--rule); }
   .news__list li { border-top: 1px solid var(--rule); }
@@ -128,6 +120,9 @@ const [lead, ...rest] = news;
   .news__list a:hover .news__title { color: var(--brass-deep); }
 
   @media (max-width: 991px) {
+    .hero__first { height: max(78svh, 520px); }
+    .hero__shade { background: linear-gradient(180deg, rgba(25,25,25,0.25) 0%, rgba(25,25,25,0) 14%, rgba(25,25,25,0.05) 30%, rgba(25,25,25,0.42) 50%, rgba(25,25,25,0.62) 70%, rgba(25,25,25,0.82) 100%); }
+    .hero__second { height: auto; padding-top: 96px; }
     .product__grid { grid-template-columns: 1fr; gap: 48px; }
     .product__figure { padding-left: 0; }
     .features { grid-template-columns: 1fr; gap: 28px; margin: 56px 0; }

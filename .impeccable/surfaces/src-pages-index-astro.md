@@ -19,8 +19,8 @@ OWN-WORLD: Cream drafting-paper ground #F4F3EA, ink #191919, brass #AE8F58 used 
 
 STORY: The visitor sees the grid at scale, learns Westhouse makes the conversion hardware for it, meets Westhouse Core through its drawing and three figures, then picks a market. On storage: challenge, product, specs, benefits, footprint proof, partner note, contact.
 
-FIRST VIEWPORT: Home: full-bleed sky-and-pylon photo, transparent cream nav on top, "Built for the grid ahead" at ~115px set bottom-left, ink Contact button at top-right. Storage: photo hero with a 64px headline top-left, a 20px subline and a cream "Contact our Team" button beneath.
+FIRST VIEWPORT: Home: one continuous sky-and-pylon photo plate carrying two text moments; transparent cream nav on top; "Power for the grid to come" at ~115px set bottom-left of the first viewport; the company statement lower on the same plate; ink Contact button at top-right (kept visible beside Menu on mobile as a deliberate adaptation so the primary action is always one tap away). Storage: photo hero with a 64px headline top-left, a 20px subline and a cream "Contact our Team" button beneath.
 
-FORM: Brief-pinned replication of heronpower.com's visual world and page structure. seed: none (pinned): "i want to run impeccable to build me a design system to achieve heronpower's style".
+FORM: Brief-pinned replication of heronpower.com's visual world and page structure. seed: none (pinned): "i want to use this website: heronpower.com to create my website … i just need heronpower.com - the landing page and heronpower.com/solution/storage - battery page … i want to then run impeccable to build me a design system to achieve heronpower's style".
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

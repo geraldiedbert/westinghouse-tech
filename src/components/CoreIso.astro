@@ -4,9 +4,13 @@ import { makeIso } from '../lib/iso';
 interface Props { class?: string; }
 const { class: cls = '' } = Astro.props;
 
-const W = 900, H = 470;
-const { p, poly, line, box } = makeIso(46, 160, 120);
 const L = 13, D = 2.6, Hh = 4.2, skidH = 0.5;
+const k = 40, pad = 12;
+const ox = pad + (D + 0.2) * 0.866 * k;
+const oy = pad + (Hh + skidH) * k;
+const W = Math.ceil(ox + (L + 0.2) * 0.866 * k + pad);
+const H = Math.ceil(oy + (L + D + 0.3) * 0.5 * k + pad);
+const { p, poly, line, box } = makeIso(k, ox, oy);
 const body = box(0, 0, L, D, Hh, skidH);
 const skid = box(-0.1, -0.05, L + 0.2, D + 0.1, skidH);
 

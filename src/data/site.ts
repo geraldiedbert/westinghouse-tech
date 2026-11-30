@@ -1,3 +1,4 @@
+import { u } from '../lib/url';
 // Every claim on the site lives here, so the mockup can be made real by editing this file.
 // Figures currently mirror heronpower.com's published specs, per the project owner's choice.
 
@@ -13,17 +14,17 @@ export const brand = {
 
 export const nav = {
   solutions: [
-    { label: 'Solar', href: '/solution/solar' },
-    { label: 'Storage', href: '/solution/storage' },
-    { label: 'Data Centers', href: '/solution/data-centers' },
+    { label: 'Solar', href: u('/solution/solar') },
+    { label: 'Storage', href: u('/solution/storage') },
+    { label: 'Data Centers', href: u('/solution/data-centers') },
   ],
   company: [
-    { label: 'About', href: '/company/about' },
-    { label: 'Careers', href: '/company/careers' },
-    { label: 'News', href: '/news' },
+    { label: 'About', href: u('/company/about') },
+    { label: 'Careers', href: u('/company/careers') },
+    { label: 'News', href: u('/news') },
   ],
-  insights: { label: 'Insights', href: '/insights' },
-  contact: { label: 'Contact', href: '/contact' },
+  insights: { label: 'Insights', href: u('/insights') },
+  contact: { label: 'Contact', href: u('/contact') },
 };
 
 export const footer = [
@@ -31,18 +32,18 @@ export const footer = [
   {
     heading: 'Company',
     links: [
-      { label: 'News', href: '/news' },
-      { label: 'About', href: '/company/about' },
-      { label: 'Careers', href: '/company/careers' },
-      { label: 'Insights', href: '/insights' },
+      { label: 'News', href: u('/news') },
+      { label: 'About', href: u('/company/about') },
+      { label: 'Careers', href: u('/company/careers') },
+      { label: 'Insights', href: u('/insights') },
     ],
   },
   { heading: 'Social', links: [{ label: 'LinkedIn', href: '#' }, { label: 'X', href: '#' }] },
   {
     heading: 'Contact',
     links: [
-      { label: 'General', href: '/contact' },
-      { label: 'Commercial', href: '/contact' },
+      { label: 'General', href: u('/contact') },
+      { label: 'Commercial', href: u('/contact') },
     ],
   },
 ];
@@ -60,9 +61,9 @@ export const home = {
     '99.5% availability from a fail-operational design',
   ],
   markets: [
-    { label: 'Solar', href: '/solution/solar', img: '/images/solar.jpg', alt: 'Rows of solar panels on dry ground under a clear sky' },
-    { label: 'Storage', href: '/solution/storage', img: '/images/storage-card.jpg', alt: 'High-voltage substation equipment against a blue sky' },
-    { label: 'Data Centers', href: '/solution/data-centers', img: '/images/datacenters.jpg', alt: 'Aerial view of a large data center building beside a road' },
+    { label: 'Solar', href: u('/solution/solar'), img: u('/images/solar.jpg'), alt: 'Rows of solar panels on dry ground under a clear sky' },
+    { label: 'Storage', href: u('/solution/storage'), img: u('/images/storage-card.jpg'), alt: 'Electrical substation with gantries on open, dry ground' },
+    { label: 'Data Centers', href: u('/solution/data-centers'), img: u('/images/datacenters.jpg'), alt: 'Aerial view of a large data center building beside a road' },
   ],
 };
 
@@ -72,25 +73,25 @@ export const news = [
     date: '12 November 2026',
     type: 'Press Release',
     title: 'Utility Partner Reserves 1.5 GW of Westhouse Core Manufacturing Capacity for Solar',
-    href: '/news',
+    href: u('/news'),
   },
   {
     date: '21 October 2026',
     type: 'Press Release',
     title: 'Westhouse Energy Signs Gigawatt-Scale 800 VDC Supply Agreement to Speed AI Data Center Buildouts',
-    href: '/news',
+    href: u('/news'),
   },
   {
     date: '21 September 2026',
     type: 'Press Release',
     title: 'Westhouse Energy and a European Utility Launch Pilot, Set Path to Multi-Year Capacity Reservation',
-    href: '/news',
+    href: u('/news'),
   },
   {
     date: '10 September 2026',
     type: 'Press Release',
     title: 'Westhouse Energy Closes $60 Million Credit Facility and Welcomes a Former Automotive CFO to Its Board',
-    href: '/news',
+    href: u('/news'),
   },
 ];
 

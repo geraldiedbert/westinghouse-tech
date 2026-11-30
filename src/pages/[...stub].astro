@@ -1,0 +1,33 @@
+---
+import { u } from '../lib/url';
+// Placeholder routes for nav destinations outside this mockup's scope.
+import Base from '../layouts/Base.astro';
+export function getStaticPaths() {
+  return [
+    ['solution/solar', 'For Utility-Scale Solar'],
+    ['solution/data-centers', 'For Data Centers'],
+    ['company/about', 'About'],
+    ['company/careers', 'Careers'],
+    ['news', 'News'],
+    ['insights', 'Insights'],
+    ['contact', 'Contact'],
+  ].map(([stub, title]) => ({ params: { stub }, props: { title } }));
+}
+const { title } = Astro.props;
+---
+<Base title={`${title} | Westhouse Energy`} description={`${title} at Westhouse Energy.`}>
+  <section class="wrap stub">
+    <h1 class="t-h1">{title}</h1>
+    <p class="t-h5 stub__note">This page is part of the full site and isn't built in this concept yet.</p>
+    <div class="stub__actions">
+      <a class="btn" href={u("/")}>Back to home</a>
+      <a class="btn btn--outline" href={u("/solution/storage")}>See Storage</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .stub { padding-top: 200px; min-height: 70svh; }
+  .stub__note { margin-top: 32px; max-width: 22em; }
+  .stub__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 48px; }
+</style>

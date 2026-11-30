@@ -1,11 +1,12 @@
 ---
+import { u } from '../lib/url';
 import Wordmark from './Wordmark.astro';
 import { footer, brand } from '../data/site';
 ---
 <footer class="foot">
   <div class="foot__inner">
     <div class="foot__brand">
-      <a href="/" aria-label="Westhouse Energy home"><Wordmark /></a>
+      <a href={u("/")} aria-label="Westhouse Energy home"><Wordmark /></a>
       <div class="foot__legal">
         <p class="t-mono foot__copy">© {brand.year} Westhouse Energy</p>
         <p class="foot__small"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><span>Concept site · photography via Unsplash</span></p>

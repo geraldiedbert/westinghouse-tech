@@ -1,4 +1,5 @@
 ---
+import { u } from '../../lib/url';
 import Base from '../../layouts/Base.astro';
 import CoreIso from '../../components/CoreIso.astro';
 import ProductMark from '../../components/ProductMark.astro';
@@ -8,12 +9,12 @@ import { storage } from '../../data/site';
 ---
 <Base title="For Grid-Scale Storage | Westhouse Energy" description={storage.sub}>
   <section class="plate shero" data-nav-dark>
-    <img src="/images/storage-hero.jpg" alt="Wide view of an electrical substation with gantries and lines under a bright sky" fetchpriority="high" />
+    <img class="grade" src={u("/images/storage-hero.jpg")} alt="Wide view of an electrical substation with gantries and lines under a bright sky" fetchpriority="high" />
     <div class="shero__shade" aria-hidden="true"></div>
     <div class="wrap shero__inner">
-      <h1 class="t-h1 lift">{storage.title}</h1>
+      <h1 class="t-h1 lift" set:html={storage.title.replace(/(\S+-\S+)/, '<span class="nowrap">$1</span>')} />
       <p class="t-body shero__sub">{storage.sub}</p>
-      <a class="btn btn--cream" href="/contact">Contact our Team</a>
+      <a class="btn btn--cream" href={u("/contact")}>Contact our Team</a>
     </div>
   </section>
 
@@ -82,10 +83,10 @@ import { storage } from '../../data/site';
     <div class="partner__copy">
       <h2 class="t-h4">{storage.partnerTitle}</h2>
       <p class="t-body partner__body">{storage.partnerBody}</p>
-      <a class="btn btn--outline" href="/news">Read Press Release</a>
+      <a class="btn btn--outline" href={u("/news")}>Read Press Release</a>
     </div>
     <div class="plate partner__img">
-      <img src="/images/partner.jpg" alt="Substation transformer with insulators and steel framework" loading="lazy" />
+      <img class="grade" src={u("/images/partner.jpg")} alt="Substation transformer with insulators and steel framework" loading="lazy" />
     </div>
   </section>
 
@@ -95,7 +96,7 @@ import { storage } from '../../data/site';
     </svg>
     <div class="cta__copy">
       <h2 class="t-h2" id="cta-h">{storage.ctaTitle}</h2>
-      <a class="btn" href="/contact">Contact our Team</a>
+      <a class="btn" href={u("/contact")}>Contact our Team</a>
     </div>
   </section>
 </Base>
@@ -116,7 +117,7 @@ import { storage } from '../../data/site';
 
   .sproduct { padding-top: 100px; }
   .sproduct__hero { display: grid; grid-template-columns: 4fr 8fr; align-items: center; gap: var(--gap); }
-  .sproduct__iso { margin-right: calc(var(--gutter) * -0.5); }
+  .sproduct__hero :global(.sproduct__iso) { margin-right: calc(var(--gutter) * -0.5); }
   .sproduct__detail { margin-top: 100px; align-items: start; }
   .sproduct__about { display: grid; gap: 24px; max-width: 30em; }
   .specs { margin: 0; border-top: 1px solid var(--rule); }
@@ -141,6 +142,7 @@ import { storage } from '../../data/site';
   .panel { background: var(--putty); padding: 20px; }
   .compare { display: flex; flex-direction: column; }
   .compare__body { max-width: 20em; margin-top: 20px; margin-bottom: 24px; }
+  .compare { overflow: hidden; padding-bottom: 0; }
   .compare :global(.fp) { margin-top: auto; }
   .integrate__stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); margin-top: var(--gap); }
   .stat { display: flex; flex-direction: column; gap: 20px; padding: 40px 20px; }
@@ -152,20 +154,21 @@ import { storage } from '../../data/site';
   .partner__img { aspect-ratio: 670 / 375; }
 
   .cta { padding-top: var(--section); align-items: start; }
-  .cta__bars { width: 100%; height: 110px; margin-top: 8px; }
+  .cta__bars { width: calc(100% - 38px); height: 110px; margin-top: 8px; }
   .cta__copy { display: flex; flex-direction: column; align-items: flex-start; gap: 80px; }
-  .cta__copy h2 { max-width: 10em; }
+  .cta__copy h2 { max-width: 13em; }
 
   @media (max-width: 991px) {
     .split { grid-template-columns: 1fr; gap: 40px; }
     .challenge__row { padding: 56px 0; gap: 20px; }
     .sproduct__hero { grid-template-columns: 1fr; gap: 32px; }
-    .sproduct__iso { margin-right: 0; }
+    .sproduct__hero :global(.sproduct__iso) { margin-right: 0; }
     .sproduct__detail { margin-top: 56px; }
     .benefit summary { grid-template-columns: 48px 48px 1fr 20px; }
     .benefit__body { margin-left: calc(96px + var(--gap) * 2); }
     .integrate__compare { grid-template-columns: 1fr; }
     .cta__copy { gap: 40px; }
+    .compare :global(.fp) { width: 140%; max-width: none; }
   }
   @media (max-width: 600px) {
     .shero__sub { margin-top: 24px; margin-bottom: 40px; }
@@ -174,6 +177,6 @@ import { storage } from '../../data/site';
     .benefit__body { margin-left: calc(40px + var(--gap)); }
     .integrate__stats { grid-template-columns: 1fr; }
     .stat { padding: 28px 20px; }
-    .cta__bars { height: 72px; }
+    .cta__bars { height: 72px; width: 100%; }
   }
 </style>
